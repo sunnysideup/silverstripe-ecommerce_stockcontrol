@@ -3,7 +3,6 @@
 namespace Sunnysideup\EcommerceStockControl\Modifiers;
 
 use Override;
-use debug;
 use SilverStripe\Control\Director;
 use SilverStripe\Core\Convert;
 use SilverStripe\Forms\ReadonlyField;

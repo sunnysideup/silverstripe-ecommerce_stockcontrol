@@ -66,3 +66,7 @@ In the _config/ folder of this module
 you can usually find some examples of config options (if any).
 
 
+
+## Outstanding issues (Silverstripe 6 review)
+
+- src/StockControlController.php: `update` changes stock via GET without CSRF token (admin only) - low
