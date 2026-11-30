@@ -94,7 +94,7 @@ class StockControlController extends ContentController
             if ($obj) {
                 if ($buyable = $obj->getBuyable()) {
                     $buyable->setActualQuantity($newValue);
-                    $msg = '<em>' . $obj->Name . '</em> quantity updated to <strong>' . $newValue . '</strong>';
+                    $msg = '<em>' . htmlspecialchars((string) $obj->Name) . '</em> quantity updated to <strong>' . $newValue . '</strong>';
                     return $this->customise(['Message' => $msg])->RenderWith('UpdateStockQuantity');
                 }
                 user_error('Could not create Calculation object', E_USER_NOTICE);

@@ -26,7 +26,8 @@
   ],
   "require": {
     "silverstripe/recipe-cms": "^6.0",
-    "silverstripe/framework": "^6.3.10"
+    "silverstripe/framework": "^6.3.10",
+    "sunnysideup/ecommerce": "dev-main"
   },
   "extra": {
     "expose": [
@@ -38,13 +39,6 @@
   "autoload": {
     "psr-4": {
       "Sunnysideup\\EcommerceStockControl\\": "src/"
-    }
-  },
-  "yet-to-update": {
-    "sunnysideup/ecommerce": {
-      "section": "require",
-      "current": "^5.0-dev",
-      "reason": "no-compatible-stable-release"
     }
   }
 }
