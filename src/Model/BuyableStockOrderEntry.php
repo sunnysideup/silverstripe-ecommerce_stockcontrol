@@ -2,6 +2,7 @@
 
 namespace Sunnysideup\EcommerceStockControl\Model;
 
+use RuntimeException;
 use Override;
 use SilverStripe\ORM\DataObject;
 use SilverStripe\Security\Permission;
@@ -121,12 +122,12 @@ class BuyableStockOrderEntry extends DataObject
             //basic checks
             if (! $this->ParentID) {
                 $this->delete();
-                user_error('Can not create record without associated buyable.', E_USER_ERROR);
+                throw new RuntimeException('Can not create record without associated buyable.');
             }
 
             if (! $this->OrderID) {
                 $this->delete();
-                user_error('Can not create record without order.', E_USER_ERROR);
+                throw new RuntimeException('Can not create record without order.');
             }
 
             //make sure no duplicates are created
@@ -137,7 +138,7 @@ class BuyableStockOrderEntry extends DataObject
             foreach ($toBeDeleted as $youAreDodo) {
                 $youAreDodo->delete();
                 $youAreDodo->destroy();
-                user_error('deleting BuyableStockOrderEntry because there are multiples!', E_USER_ERROR);
+                throw new RuntimeException('deleting BuyableStockOrderEntry because there are multiples!');
             }
         }
     }

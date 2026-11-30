@@ -96,9 +96,8 @@ class StockControlController extends ContentController
                     $buyable->setActualQuantity($newValue);
                     $msg = '<em>' . $obj->Name . '</em> quantity updated to <strong>' . $newValue . '</strong>';
                     return $this->customise(['Message' => $msg])->RenderWith('UpdateStockQuantity');
-                } else {
-                    user_error('Could not create Calculation object', E_USER_NOTICE);
                 }
+                user_error('Could not create Calculation object', E_USER_NOTICE);
             } else {
                 user_error(sprintf('could not find record: %d ', $id), E_USER_NOTICE);
             }
@@ -118,8 +117,7 @@ class StockControlController extends ContentController
             $buyableStockCalculatedQuantity->OrderEntries = BuyableStockOrderEntry::get()->filter(['ParentID' => $buyableStockCalculatedQuantity->ID]);
             $graphArray = [];
             return $this->customise($buyableStockCalculatedQuantity)->RenderWith('AjaxStockControlPageHistory');
-        } else {
-            return ' could not find historical data';
         }
+        return ' could not find historical data';
     }
 }

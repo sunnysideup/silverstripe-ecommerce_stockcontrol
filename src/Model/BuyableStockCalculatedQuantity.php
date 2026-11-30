@@ -5,12 +5,8 @@ namespace Sunnysideup\EcommerceStockControl\Model;
 use Override;
 use SilverStripe\ORM\DataObject;
 use SilverStripe\ORM\DB;
-use SilverStripe\Security\Security;
 use Sunnysideup\Ecommerce\Api\ShoppingCart;
 use Sunnysideup\Ecommerce\Model\Order;
-use Sunnysideup\Ecommerce\Model\OrderAttribute;
-use Sunnysideup\Ecommerce\Model\OrderItem;
-use Sunnysideup\Ecommerce\Model\Process\OrderStep;
 
 /**
  *@author: Nicolaas [at] Sunny Side Up . Co . Nz
@@ -154,11 +150,7 @@ class BuyableStockCalculatedQuantity extends DataObject
 
     protected function canDoAnything($member = null)
     {
-        if (($buyable = $this->getBuyable()) && $buyable->canEdit($member = null)) {
-            return true;
-        }
-
-        return false;
+        return ($buyable = $this->getBuyable()) && $buyable->canEdit($member = null);
     }
 
     public static function get_quantity_by_buyable($buyable)
@@ -219,9 +211,8 @@ class BuyableStockCalculatedQuantity extends DataObject
             $this->BaseQuantity = $actualQuantity;
             $this->write();
             return $actualQuantity;
-        } else {
-            return $this->getField('BaseQuantity');
         }
+        return $this->getField('BaseQuantity');
     }
 
     protected function calculatedBaseQuantities($buyables = null)
@@ -259,9 +250,7 @@ class BuyableStockCalculatedQuantity extends DataObject
             $amountPerOrder = [];
             if ($query->count()) {
                 foreach ($query as $row) {
-                    if (! isset($amountPerOrder[$row->OrderID])) {
-                        $amountPerOrder[$row->OrderID] = 0;
-                    }
+                    $amountPerOrder[$row->OrderID] ??= 0;
 
                     $amountPerOrder[$row->OrderID] += $row->Quantity;
                 }
